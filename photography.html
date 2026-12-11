@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photography · Göktuğ Sami Yavuz</title>
+  <meta name="description" content="Photography by Göktuğ Sami Yavuz. All photographs © Göktuğ Sami Yavuz, all rights reserved.">
+  <meta name="author" content="Göktuğ Sami Yavuz">
+  <meta name="copyright" content="© 2026 Göktuğ Sami Yavuz. All rights reserved.">
+  <meta name="theme-color" content="#f8f8f8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #222;
+      --muted: #6f6f6f;
+      --meta: #555;
+      --maroon: #993333;
+      --link: #0069d9;
+      --line: #e5e5e5;
+      --nav-bg: #f8f8f8;
+      --nav-border: #e7e7e7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+    body {
+      margin: 0; background: #fff; color: var(--text);
+      font-family: Lato, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.6;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1170px; margin: 0 auto; padding: 0 16px; }
+
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .4rem .8rem; z-index: 20; }
+
+    /* ---- Top tab bar ---- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--nav-bg); border-bottom: 1px solid var(--nav-border);
+    }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+    nav a {
+      display: block; padding: 0 15px; line-height: 50px; color: var(--meta);
+    }
+    nav a:hover { color: #333; text-decoration: none; background: #efefef; }
+    nav a.active { background: var(--nav-border); color: #333; }
+
+    /* ---- Hero ---- */
+    .hero { display: flex; gap: 28px; padding: 30px 0 4px; }
+    .portrait {
+      width: 165px; height: 205px; object-fit: cover; object-position: 50% 30%;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .name { margin: 0; font-size: 23px; font-weight: 400; color: var(--maroon); line-height: 1.2; }
+    .aff { margin: 2px 0 0; font-size: 18px; color: var(--muted); line-height: 1.35; }
+    .aff-lab { margin: 8px 0 0; font-family: "JetBrains Mono", monospace; font-size: 15px; color: #111; }
+    .aff-lab b { color: var(--maroon); font-weight: 400; }
+    .wordmark, .wordmark:hover { color: #111; text-decoration: none; }
+    .wordmark span { color: #111; }
+    [data-decode] { white-space: pre; }
+    .hero p.bio { margin: 14px 0 10px; text-align: justify; }
+
+    /* ---- Sections ---- */
+    section.section { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 16px; }
+    h2 { font-size: 28px; font-weight: 400; color: var(--maroon); margin: 20px 0 12px; line-height: 1.15; }
+    section p { text-align: justify; margin: 0 0 12px; }
+    .note {
+      background: #fffbeb; border-radius: 5px; padding: 12px 15px; margin: 0 0 16px;
+    }
+    .note .label { color: var(--maroon); }
+    .sub-lede { font-size: 22px; color: var(--muted); margin: 0 0 8px; line-height: 1.35; text-align: left; }
+
+    /* ---- News ---- */
+    .news { margin: 0; padding-left: 22px; }
+    .news li { margin: 14px 0; }
+    .news .ann-title { color: var(--maroon); display: block; }
+    .news li > span:last-child { display: block; }
+    details summary { cursor: pointer; color: var(--link); margin: 10px 0; }
+
+    /* ---- Publications / projects ---- */
+    .pub-year { font-size: 21px; font-weight: 400; color: var(--muted); margin: 20px 0 6px; }
+    .pubs { list-style: none; margin: 0; padding-left: 10px; }
+    .pub { margin: 12px 0; }
+    .pub-title { color: var(--maroon); }
+    a.pub-title:hover { color: #7a2828; }
+    .pub-authors, .pub-meta { font-size: 14px; line-height: 1.5; }
+    .pub-authors b { font-weight: 700; }
+    .pub-meta { color: var(--meta); }
+    .pub-meta .dot { margin: 0 4px; }
+    .pub-meta .award { color: var(--maroon); }
+    .pub-desc { font-size: 14.5px; margin-top: 3px; text-align: justify; }
+
+    /* ---- Simple dated lists (education, honors) ---- */
+    .dated { margin: 0; padding-left: 22px; }
+    .dated li { margin: 8px 0; }
+    .dated .yr { color: var(--muted); }
+
+    .skills { margin: 0; padding-left: 22px; }
+    .skills li { margin: 4px 0; }
+    .skills .k { color: var(--maroon); }
+
+    footer {
+      border-top: 1px solid var(--line); margin-top: 30px; padding: 16px 0 40px;
+      color: var(--muted); font-size: 14px; display: flex; justify-content: space-between;
+    }
+
+    @media (max-width: 640px) {
+      nav a { padding: 0 10px; line-height: 40px; font-size: 15px; }
+      html { scroll-padding-top: 90px; }
+      .hero { flex-direction: column; gap: 14px; }
+      .portrait { width: 140px; height: 175px; }
+      section p, .hero p.bio, .pub-desc { text-align: left; }
+      h2 { font-size: 24px; }
+    }
+
+    /* ---- Photography page ---- */
+    .page-head { padding: 30px 0 4px; }
+    .page-head .lede { font-size: 18px; color: var(--muted); margin: 4px 0 0; text-align: left; }
+    .gallery { columns: 3 300px; column-gap: 14px; margin-top: 8px; }
+    .gallery figure { break-inside: avoid; margin: 0 0 14px; cursor: zoom-in; }
+    .gallery img { width: 100%; display: block; border-radius: 3px; background: #eee; transition: opacity .2s; }
+    .gallery figure:hover img { opacity: .88; }
+    .gallery figcaption { font-size: 14px; color: var(--meta); margin-top: 4px; }
+    .gallery figcaption b { color: var(--maroon); font-weight: 400; }
+    .copyright { font-size: 14px; color: var(--meta); background: #fafafa; border-left: 3px solid var(--maroon);
+                 padding: 10px 14px; margin: 26px 0 0; text-align: left; }
+
+    /* Full-screen viewer */
+    .viewer { position: fixed; inset: 0; background: rgba(12,12,12,.94); display: none; z-index: 50;
+              align-items: center; justify-content: center; flex-direction: column; padding: 30px 60px; }
+    .viewer.open { display: flex; }
+    .viewer img { max-width: 100%; max-height: calc(100vh - 120px); object-fit: contain; }
+    .viewer .cap { color: #ddd; font-size: 14px; margin-top: 12px; text-align: center; }
+    .viewer .cap small { display: block; color: #999; margin-top: 2px; }
+    .viewer button { position: absolute; background: none; border: 0; color: #ccc; font-size: 34px; cursor: pointer;
+                     padding: 10px 14px; line-height: 1; font-family: inherit; }
+    .viewer button:hover { color: #fff; }
+    .viewer .close { top: 10px; right: 14px; }
+    .viewer .prev { left: 8px; top: 50%; transform: translateY(-50%); }
+    .viewer .next { right: 8px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 640px) { .viewer { padding: 20px 10px; } .viewer .prev, .viewer .next { top: auto; bottom: 10px; transform: none; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Pages">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#papers">Papers</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="photography.html" class="active">Photography</a></li>
+        <li><a href="cv.pdf">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="page-head">
+      <h1 class="name" style="font-size:28px">Photography</h1>
+      <p class="lede">Shot on film, mostly while traveling.</p>
+    </section>
+
+    <!--
+      HOW TO ADD A PHOTO
+      1. Put the image in the "photography" folder (JPG, about 2000 px on the long side is plenty).
+      2. Copy one <figure> block below and change the file name, the alt text and the caption.
+      3. To remove a photo, delete its <figure> block.
+    -->
+    <div class="gallery" style="margin-top:20px">
+      <figure>
+        <img src="photography/iceland-grundarfjordur.jpg" alt="A small harbour town with a cruise ship below a long green mountain ridge, with still lagoons in front" loading="lazy">
+        <figcaption><b>Grundarfjörður</b> · Snæfellsnes, Iceland, summer 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="photography/iceland-ingjaldsholskirkja.jpg" alt="A narrow road leading up a green hill to a white church with a red roof, snowy mountains in the clouds behind" loading="lazy">
+        <figcaption><b>Ingjaldshólskirkja</b> · Snæfellsnes, Iceland, summer 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="photography/iceland-reynisfjara.jpg" alt="Black sand beach disappearing into fog, with white waves on the left" loading="lazy">
+        <figcaption><b>Reynisfjara</b> · South coast, Iceland, summer 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="photography/iceland-whale.jpg" alt="A whale tail rising from a grey sea, with a red whale-watching boat and seagulls" loading="lazy">
+        <figcaption><b>Hvalur</b> · Whale watching, Iceland, summer 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="photography/iceland-flag.jpg" alt="The Icelandic flag waving against a white sky" loading="lazy">
+        <figcaption><b>Fáninn</b> · Iceland, summer 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="photography/iceland-solheimasandur.jpg" alt="The wreck of a plane on a flat black sand plain, with visitors standing around it" loading="lazy">
+        <figcaption><b>Sólheimasandur</b> · The DC-3 wreck, Iceland, summer 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="photography/aachen-fountain.jpg" alt="Black and white photo of bronze figures standing around the rim of a round fountain" loading="lazy">
+        <figcaption><b>Geldbrunnen</b> · Aachen, Germany, summer 2022</figcaption>
+      </figure>
+      <figure>
+        <img src="photography/ankara-storm.jpg" alt="Orange storm clouds over the city at dusk, with silhouetted trees and parked cars" loading="lazy">
+        <figcaption><b>Storm over the city</b> · Ankara, Türkiye, 2022</figcaption>
+      </figure>
+    </div>
+
+    <p class="copyright">
+      <b>Copyright.</b> All photographs on this page are © 2022–2026 Göktuğ Sami Yavuz. All rights reserved.
+      They may not be copied, reproduced, published, modified or used in any way, including for training AI models,
+      without my written permission. If you would like to use a photo or ask about prints, please
+      <a href="index.html#contact">contact me</a>.
+    </p>
+
+    <footer>
+      <span>© 2026 Göktuğ Sami Yavuz · Last updated December 2026</span>
+      <a href="#">Back to top</a>
+    </footer>
+  </main>
+
+  <!-- Full-screen viewer -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="close" aria-label="Close">×</button>
+    <button class="prev" aria-label="Previous photo">‹</button>
+    <img alt="">
+    <div class="cap"></div>
+    <button class="next" aria-label="Next photo">›</button>
+  </div>
+
+  <script>
+    const figs = [...document.querySelectorAll('.gallery figure')];
+    const viewer = document.getElementById('viewer');
+    const vImg = viewer.querySelector('img'), vCap = viewer.querySelector('.cap');
+    let idx = 0;
+    function show(i) {
+      idx = (i + figs.length) % figs.length;
+      const img = figs[idx].querySelector('img'), cap = figs[idx].querySelector('figcaption');
+      vImg.src = img.src; vImg.alt = img.alt;
+      vCap.innerHTML = (cap ? cap.innerHTML : '') + '<small>© Göktuğ Sami Yavuz · All rights reserved</small>';
+    }
+    function open(i) { show(i); viewer.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function close() { viewer.classList.remove('open'); document.body.style.overflow = ''; }
+    figs.forEach((f, i) => f.addEventListener('click', () => open(i)));
+    viewer.querySelector('.close').onclick = close;
+    viewer.querySelector('.prev').onclick = e => { e.stopPropagation(); show(idx - 1); };
+    viewer.querySelector('.next').onclick = e => { e.stopPropagation(); show(idx + 1); };
+    viewer.addEventListener('click', e => { if (e.target === viewer) close(); });
+    addEventListener('keydown', e => {
+      if (!viewer.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+    // Light deterrent against casual saving (it cannot stop a determined person)
+    document.querySelectorAll('.gallery img, #viewer img').forEach(img => {
+      img.addEventListener('contextmenu', e => e.preventDefault());
+      img.setAttribute('draggable', 'false');
+    });
+  </script>
+</body>
+</html>

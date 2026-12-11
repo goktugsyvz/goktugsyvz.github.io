@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Göktuğ Sami Yavuz · EPFL</title>
+  <meta name="description" content="Göktuğ Sami Yavuz — MSc student in Communication Engineering (Politecnico di Torino), master's thesis research at EPFL on information-theoretic privacy.">
+  <meta name="theme-color" content="#f8f8f8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #222;
+      --muted: #6f6f6f;
+      --meta: #555;
+      --maroon: #993333;
+      --link: #0069d9;
+      --line: #e5e5e5;
+      --nav-bg: #f8f8f8;
+      --nav-border: #e7e7e7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+    body {
+      margin: 0; background: #fff; color: var(--text);
+      font-family: Lato, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.6;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1170px; margin: 0 auto; padding: 0 16px; }
+
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .4rem .8rem; z-index: 20; }
+
+    /* ---- Top tab bar ---- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--nav-bg); border-bottom: 1px solid var(--nav-border);
+    }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+    nav a {
+      display: block; padding: 0 15px; line-height: 50px; color: var(--meta);
+    }
+    nav a:hover { color: #333; text-decoration: none; background: #efefef; }
+    nav a.active { background: var(--nav-border); color: #333; }
+
+    /* ---- Hero ---- */
+    .hero { display: flex; gap: 28px; padding: 30px 0 4px; }
+    .portrait {
+      width: 165px; height: 205px; object-fit: cover; object-position: 50% 30%;
+      border-radius: 3px; flex-shrink: 0;
+    }
+    .name { margin: 0; font-size: 23px; font-weight: 400; color: var(--maroon); line-height: 1.2; }
+    .pron { margin: 3px 0 6px; font-size: 13.5px; color: #8a8a8a; line-height: 1.4; }
+    .pron .ipa { font-family: "Charis SIL", "Doulos SIL", "Gentium Plus", "Lucida Sans Unicode", "Segoe UI", serif; color: #6f6f6f; }
+    .pron b { font-weight: 700; color: #6f6f6f; }
+    .aff { margin: 2px 0 0; font-size: 18px; color: var(--muted); line-height: 1.35; }
+    .aff-lab { margin: 8px 0 0; font-family: "JetBrains Mono", monospace; font-size: 15px; color: #111; }
+    .aff-lab b { color: var(--maroon); font-weight: 400; }
+    .wordmark, .wordmark:hover { color: #111; text-decoration: none; }
+    .wordmark span { color: #111; }
+    [data-decode] { white-space: pre; }
+    .hero p.bio { margin: 14px 0 10px; text-align: justify; }
+
+    /* ---- Sections ---- */
+    section.section { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 16px; }
+    h2 { font-size: 28px; font-weight: 400; color: var(--maroon); margin: 20px 0 12px; line-height: 1.15; }
+    section p { text-align: justify; margin: 0 0 12px; }
+    .note {
+      background: #fffbeb; border-radius: 5px; padding: 12px 15px; margin: 0 0 16px;
+    }
+    .note .label { color: var(--maroon); }
+    .sub-lede { font-size: 22px; color: var(--muted); margin: 0 0 8px; line-height: 1.35; text-align: left; }
+
+    /* ---- News ---- */
+    .news { margin: 0; padding-left: 22px; }
+    .news li { margin: 14px 0; }
+    .news .ann-title { color: var(--maroon); display: block; }
+    .news li > span:last-child { display: block; }
+    details summary { cursor: pointer; color: var(--link); margin: 10px 0; }
+
+    /* ---- Publications / projects ---- */
+    .pub-year { font-size: 21px; font-weight: 400; color: var(--muted); margin: 20px 0 6px; }
+    .pubs { list-style: none; margin: 0; padding-left: 10px; }
+    .pub { margin: 12px 0; }
+    .pub-title { color: var(--maroon); }
+    a.pub-title:hover { color: #7a2828; }
+    .pub-authors, .pub-meta { font-size: 14px; line-height: 1.5; }
+    .pub-authors b { font-weight: 700; }
+    .pub-meta { color: var(--meta); }
+    .pub-meta .dot { margin: 0 4px; }
+    .pub-meta .award { color: var(--maroon); }
+    .pub-desc { font-size: 14.5px; margin-top: 3px; text-align: justify; }
+
+    /* ---- Simple dated lists (education, honors) ---- */
+    .dated { margin: 0; padding-left: 22px; }
+    .dated li { margin: 8px 0; }
+    .dated .yr { color: var(--muted); }
+
+    .skills { margin: 0; padding-left: 22px; }
+    .skills li { margin: 4px 0; }
+    .skills .k { color: var(--maroon); }
+
+    .contact-links { list-style: none; margin: 0; padding: 0; }
+    .contact-links li { margin: 8px 0; }
+    .contact-links a { display: inline-flex; align-items: center; gap: 12px; color: var(--text); }
+    .contact-links a:hover { color: var(--link); text-decoration: none; }
+    .contact-links a:hover span { text-decoration: underline; }
+    .contact-links svg { width: 18px; height: 18px; flex-shrink: 0; color: #444; }
+    footer {
+      border-top: 1px solid var(--line); margin-top: 30px; padding: 16px 0 40px;
+      color: var(--muted); font-size: 14px; display: flex; justify-content: space-between;
+    }
+
+    @media (max-width: 640px) {
+      nav a { padding: 0 10px; line-height: 40px; font-size: 15px; }
+      html { scroll-padding-top: 90px; }
+      .hero { flex-direction: column; gap: 14px; }
+      .portrait { width: 140px; height: 175px; }
+      section p, .hero p.bio, .pub-desc { text-align: left; }
+      h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <nav aria-label="Sections">
+    <div class="wrap">
+      <ul>
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="photography.html">Photography</a></li>
+        <li><a href="cv.pdf">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ================= ABOUT ================= -->
+    <section class="hero" id="about">
+      <img class="portrait" src="photo.jpg" alt="Göktuğ Sami Yavuz">
+      <div>
+        <h1 class="name">Göktuğ Sami Yavuz</h1>
+        <p class="pron" title="In Turkish, ö sounds like the ö in German 'schön', and ğ is silent: it only lengthens the vowel before it.">
+          <span class="ipa">/ɟœkˈtuː ˈsɑːmi jɑˈvuz/</span> · say it like <i>“gurk-TOO SAH-mee yah-VOOZ”</i>
+          (no r sound; the <b>ğ</b> is silent and just stretches the <b>u</b>)
+        </p>
+        <p class="aff">MSc Student in Communication Engineering, Politecnico di Torino</p>
+        <p class="aff">Master's Thesis Researcher, EPFL</p>
+        <p class="aff-lab"><a class="wordmark" href="https://www.epfl.ch/labs/ipg/" aria-label="Information Processing Group at EPFL"><b data-decode aria-hidden="true">Information Processing Group</b> <span>@ EPFL</span></a></p>
+        <p class="bio">
+          I am a master's student in Communication Engineering at
+          <a href="https://www.polito.it/en">Politecnico di Torino</a>, currently carrying out my master's thesis
+          research at <a href="https://www.epfl.ch/en/">EPFL</a> in the Information Processing Group (IPG) and the
+          Mathematics of Information Laboratory (MIL). My thesis is on information-theoretic privacy.
+        </p>
+        <p class="bio">
+          I received my B.Sc. in Electrical and Electronics Engineering from
+          <a href="https://w3.bilkent.edu.tr/bilkent/">Bilkent University</a> in 2023. My interests span information
+          theory, privacy, wireless communications, RF signal processing, software-defined radio, and machine learning.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section class="section" id="research">
+      <h2>Research</h2>
+      <div class="note">
+        <span class="label">Currently:</span> master's thesis research at EPFL on
+        <em>f</em>-Differential Privacy (<em>f</em>-DP) and Pointwise Maximal Leakage.
+      </div>
+      <p>
+        My thesis studies information-theoretic approaches to privacy, focusing on <em>f</em>-Differential Privacy,
+        which describes privacy guarantees through hypothesis-testing trade-off functions, and Pointwise Maximal Leakage,
+        which measures how much information a single outcome reveals about sensitive data.
+      </p>
+      <p>
+        My background is in communications and signal processing. I have worked on SDR-based detection and
+        classification of radar signals, which led to a <a href="#papers">publication at SIU 2024</a>, and on
+        software-defined V2X networking. I have also worked on efficient machine learning, compressing deep learning
+        models for edge devices such as the NVIDIA Jetson and Raspberry Pi.
+      </p>
+    </section>
+
+    <!--
+    NEWS (hidden: delete the comment markers above and below to show it again)
+    <section class="section" id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li>
+          <span class="ann-title">September 2026 — Master's thesis at EPFL</span>
+          <span>Started my master's thesis research in the Information Processing Group and the Mathematics of
+          Information Laboratory at EPFL, working on <em>f</em>-DP and Pointwise Maximal Leakage.</span>
+        </li>
+        <li>
+          <span class="ann-title">2024 — Paper at SIU 2024</span>
+          <span>Our paper "<a href="https://doi.org/10.1109/SIU61531.2024.10600750">Detection and Classification
+          Architecture for SDR Based Radar Electronic Support Measure Systems</a>" was published at the 32nd Signal
+          Processing and Communications Applications Conference in Mersin, Türkiye.</span>
+        </li>
+        <li>
+          <span class="ann-title">September 2024 — M.Sc. at Politecnico di Torino</span>
+          <span>Started my M.Sc. in Communication Engineering in Turin, Italy.</span>
+        </li>
+      </ul>
+      <details>
+        <summary>Older news</summary>
+        <ul class="news">
+          <li>
+            <span class="ann-title">July 2023 — B.Sc. from Bilkent University</span>
+            <span>Graduated in Electrical and Electronics Engineering. Senior project: a portable RF signal sensing
+            system using GPU-accelerated software-defined radio.</span>
+          </li>
+          <li>
+            <span class="ann-title">August 2022 — RWTH Aachen Summer School</span>
+            <span>Attended the Summer School in Engineering at RWTH Aachen University, Germany.</span>
+          </li>
+        </ul>
+      </details>
+    </section>
+    -->
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <ul class="dated">
+        <li><span class="yr">2026 – present</span> · <b>EPFL</b>, Lausanne — Master's thesis research, Information-Theoretic Privacy (IPG / MIL)</li>
+        <li><span class="yr">2024 – present</span> · <b>Politecnico di Torino</b>, Turin — M.Sc. in Communication Engineering</li>
+        <li><span class="yr">2018 – 2023</span> · <b>Bilkent University</b>, Ankara — B.Sc. in Electrical and Electronics Engineering</li>
+        <li><span class="yr">2022</span> · <b>RWTH Aachen University</b>, Aachen — Summer School in Engineering</li>
+      </ul>
+    </section>
+
+    <!-- ================= PAPERS ================= -->
+    <section class="section" id="papers">
+      <h2>Publications</h2>
+
+      <h3 class="pub-year">2024</h3>
+      <ul class="pubs">
+        <li class="pub">
+          <a class="pub-title" href="https://doi.org/10.1109/SIU61531.2024.10600750">Detection and Classification Architecture for SDR Based Radar Electronic Support Measure Systems</a>
+          <div class="pub-authors"><b>G. S. Yavuz</b>, et al.</div>
+          <div class="pub-meta">SIU 2024 (32nd Signal Processing and Communications Applications Conference)<span class="dot">·</span><a href="https://doi.org/10.1109/SIU61531.2024.10600750">IEEE Xplore</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <h2>Selected projects</h2>
+      <ul class="pubs">
+        <li class="pub">
+          <span class="pub-title">PEARL: Power-Efficient AI for Resource-Limited Devices</span>
+          <div class="pub-meta">Politecnico di Torino<span class="dot">·</span>Fall 2026</div>
+          <div class="pub-desc">Structured and unstructured pruning and FP16/INT8 quantization of ResNet-18, YOLOv11n and TrOCR,
+          deployed on an NVIDIA Jetson Orin Nano and a Raspberry Pi 3B+, with a study of the trade-offs between accuracy,
+          latency, throughput, model size and power consumption.</div>
+        </li>
+        <li class="pub">
+          <span class="pub-title">V2XFORWARD-2: Software-Defined V2X Forwarding Simulator</span>
+          <div class="pub-meta">Politecnico di Torino<span class="dot">·</span>Spring 2026</div>
+          <div class="pub-desc">An event-driven Python V2X simulator coupled to SUMO mobility through TraCI, with a configurable
+          PHY/MAC/network stack. Evaluates Contention-Based Forwarding, area-targeted broadcast and CBF with Store-and-Carry
+          in dense and sparse vehicular scenarios.</div>
+        </li>
+        <li class="pub">
+          <span class="pub-title">Portable RF Signal Sensing System Using GPU-Accelerated SDR</span>
+          <div class="pub-meta">Bilkent University<span class="dot">·</span>Senior project</div>
+          <div class="pub-desc">With a six-person team, a portable electronic support measure system that detects radar and
+          telecommunication signals with an SDR (thresholding, CFAR), extracts features such as bandwidth, center frequency,
+          power and SNR in GNU Radio, and classifies waveforms with XGBoost.</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-links">
+        <li><a id="email-link" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.6 7l6.4 4.2L18.4 7H5.6z"/></svg><span>Email</span></a></li>
+        <li><a href="https://scholar.google.com/citations?user=Gmw2Xi4AAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 9l11 7 9-5.7V17h2V9L12 2zm-6.5 10.6V17c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4v-4.4L12 16.8l-6.5-4.2z"/></svg><span>Google Scholar</span></a></li>
+        <li><a href="https://github.com/goktugsyvz" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/goktug-sami-yavuz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#0a66c2"/><rect x="5" y="9.5" width="3" height="9" fill="#fff"/><circle cx="6.5" cy="6.5" r="1.8" fill="#fff"/><path fill="#fff" d="M10.5 9.5h2.9v1.3c.5-.9 1.6-1.6 3.1-1.6 2.7 0 3.5 1.7 3.5 4.2v5.1h-3v-4.6c0-1.2-.3-2.1-1.5-2.1s-1.9.9-1.9 2.1v4.6h-3.1z"/></svg><span>LinkedIn</span></a></li>
+      </ul>
+      <p style="text-align:left; margin-top:14px"><b>Location:</b> EPFL, Lausanne, Switzerland</p>
+    </section>
+
+    <footer>
+      <span>Last updated December 2026</span>
+      <a href="#about">Back to top</a>
+    </footer>
+  </main>
+
+  <script>
+    // Highlight the tab for the section currently on screen
+    const links = [...document.querySelectorAll('nav a[href^="#"]')];
+    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+    function update() {
+      let current = sections[0];
+      for (const s of sections) if (s.getBoundingClientRect().top <= 80) current = s;
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = sections[sections.length - 1];
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+    }
+    addEventListener('scroll', update, { passive: true });
+    update();
+
+    // Email: the address is put together here so bots reading the page cannot copy it.
+    // To switch to your EPFL address, change the two words below (e.g. 'firstname.lastname', 'epfl.ch').
+    const EMAIL_USER = 'goktug.yavuz', EMAIL_DOMAIN = 'epfl.ch';
+    document.getElementById('email-link').href = 'mailto:' + EMAIL_USER + '@' + EMAIL_DOMAIN;
+
+    // "Decoding" animation: random bits resolve into the text, left to right
+    document.querySelectorAll('[data-decode]').forEach(el => {
+      const target = el.textContent;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timer = null;
+      function play() {
+        if (reduce || timer) return;
+        let revealed = 0, tick = 0;
+        timer = setInterval(() => {
+          tick++;
+          if (tick % 2 === 0) revealed++;            // lock in one more character every 2 ticks
+          while (target[revealed] === ' ') revealed++;
+          el.textContent = [...target].map((ch, i) =>
+            i < revealed || ch === ' ' ? ch : (Math.random() < .5 ? '0' : '1')).join('');
+          if (revealed >= target.length) { clearInterval(timer); timer = null; el.textContent = target; }
+        }, 55);
+      }
+      play();
+      el.closest('a').addEventListener('mouseenter', play);
+    });
+  </script>
+</body>
+</html>
